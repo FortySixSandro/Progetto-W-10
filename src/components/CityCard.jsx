@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Card } from 'react-bootstrap'
+import { Link } from 'react-router-dom'
 import { getCurrentWeather, iconUrl } from '../api/weather'
 import { capitalize, countryName } from '../utils/format'
 import Image from './Image'
@@ -18,7 +19,8 @@ function CityCard({ city }) {
   }, [city.name, city.country])
 
   return (
-    <Card className="city-card h-100">
+    // Link rende tutta la card cliccabile: porta a /meteo/Roma,IT
+    <Card as={Link} to={`/meteo/${city.name},${city.country}`} className="city-card h-100 text-decoration-none">
       <Card.Body className="d-flex flex-column justify-content-between gap-3">
         <div className="d-flex justify-content-between align-items-start">
           <div>

@@ -1,19 +1,13 @@
 import { useState } from 'react'
-import { Col, Form, InputGroup, Row } from 'react-bootstrap'
+import { Form, InputGroup } from 'react-bootstrap'
+import { Route, Routes } from 'react-router-dom'
 import './App.css'
 import Button from './components/Button'
 import Sidebar from './components/Sidebar'
-import CityCard from './components/CityCard'
-
-// Alcune città da mostrare subito: nome e codice del paese
-const FEATURED_CITIES = [
-  { name: 'Roma', country: 'IT' },
-  { name: 'Milano', country: 'IT' },
-  { name: 'Napoli', country: 'IT' },
-  { name: 'Londra', country: 'GB' },
-  { name: 'New York', country: 'US' },
-  { name: 'Tokyo', country: 'JP' },
-]
+import Home from './pages/Home'
+import CityDetail from './pages/CityDetail'
+import ComingSoon from './pages/ComingSoon'
+import NotFound from './pages/NotFound'
 
 function App() {
   const [search, setSearch] = useState('')
@@ -52,14 +46,14 @@ function App() {
 
         {message && <p>{message}</p>}
 
-        <h2 className="fs-5 fw-bold mb-3">Il mondo adesso</h2>
-        <Row xs={1} sm={2} xl={3} className="g-3">
-          {FEATURED_CITIES.map((city) => (
-            <Col key={city.name}>
-              <CityCard city={city} />
-            </Col>
-          ))}
-        </Row>
+        {/* Routes guarda l'indirizzo e mostra solo la Route che corrisponde */}
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/meteo/:city" element={<CityDetail />} />
+          <Route path="/previsioni" element={<ComingSoon title="Previsioni" />} />
+          <Route path="/preferiti" element={<ComingSoon title="Preferiti" />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
       </main>
     </div>
   )

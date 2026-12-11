@@ -104,3 +104,8 @@
   height: 56px;
   margin: -10px -10px 0 0;
 }
+
+.weather-image-large {
+  width: 160px;
+  height: 160px;
+}
