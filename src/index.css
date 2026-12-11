@@ -1,29 +1,11 @@
-/* Stili di base comuni a tutta la pagina */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
+/* Stili di base comuni a tutta la pagina.
+   Il "reset" dei margini lo fa già Bootstrap (si chiama Reboot). */
 body {
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   color: #1d3a4a;
   background-color: #e4edee;
-  -webkit-font-smoothing: antialiased;
 }
 
 a {
   color: inherit;
-  text-decoration: none;
-}
-
-button {
-  font: inherit;
-  color: inherit;
-}
-
-img {
-  display: block;
 }
