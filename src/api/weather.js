@@ -1,0 +1,40 @@
+// Tutte le chiamate alle OpenWeatherMap API stanno qui.
+// La chiave si legge dal file .env (vedi .env.example).
+const API_KEY = import.meta.env.VITE_OWM_API_KEY
+const BASE_URL = 'https://api.openweathermap.org'
+
+async function getJson(url) {
+  if (!API_KEY) {
+    throw new Error('Manca la API key: aggiungila nel file .env (VITE_OWM_API_KEY).')
+  }
+  const response = await fetch(`${url}&appid=${API_KEY}`)
+  if (!response.ok) {
+    if (response.status === 401) throw new Error('API key non valida (o non ancora attiva).')
+    if (response.status === 404) throw new Error('Città non trovata.')
+    throw new Error('Errore nel caricamento dei dati meteo.')
+  }
+  return response.json()
+}
+
+// Geocoding: dal nome della città alla lista di città possibili con quel nome
+// (ci servirà per far scegliere all'utente quella giusta)
+export function searchCities(query) {
+  return getJson(`${BASE_URL}/geo/1.0/direct?q=${encodeURIComponent(query)}&limit=5`)
+}
+
+// Meteo attuale.
+// city è il nome della città seguito dal codice del paese, per es. "Roma,IT":
+// il paese serve a distinguere le città con lo stesso nome (Napoli,IT e Naples,US).
+export function getCurrentWeather(city) {
+  return getJson(`${BASE_URL}/data/2.5/weather?q=${encodeURIComponent(city)}&units=metric&lang=it`)
+}
+
+// Previsioni dei prossimi 5 giorni, una ogni 3 ore
+export function getForecast(city) {
+  return getJson(`${BASE_URL}/data/2.5/forecast?q=${encodeURIComponent(city)}&units=metric&lang=it`)
+}
+
+// URL dell'icona del meteo (es. "10d")
+export function iconUrl(icon) {
+  return `https://openweathermap.org/img/wn/${icon}@4x.png`
+}

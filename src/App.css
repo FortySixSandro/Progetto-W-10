@@ -79,3 +79,28 @@
   border-color: #2fa4a9;
   box-shadow: none;
 }
+
+/* ===== Card delle città ===== */
+.city-card {
+  min-height: 160px;
+  border-color: #e3ecee;
+  border-radius: 20px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.city-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(29, 58, 74, 0.08);
+}
+
+.city-card-temp {
+  font-size: 36px;
+  line-height: 1;
+}
+
+/* ===== Icone del meteo (componente Image) ===== */
+.weather-image-small {
+  width: 56px;
+  height: 56px;
+  margin: -10px -10px 0 0;
+}
