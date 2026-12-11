@@ -5,7 +5,7 @@ import CityCard from '../components/CityCard'
 const FEATURED_CITIES = [
   { name: 'Roma', country: 'IT' },
   { name: 'Milano', country: 'IT' },
-  { name: 'Napoli', country: 'IT' },
+  { name: 'Palermo', country: 'IT' },
   { name: 'Londra', country: 'GB' },
   { name: 'New York', country: 'US' },
   { name: 'Tokyo', country: 'JP' },

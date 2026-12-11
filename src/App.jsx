@@ -1,15 +1,18 @@
 import { useState } from 'react'
 import { Form, InputGroup } from 'react-bootstrap'
-import { Route, Routes } from 'react-router-dom'
+import { Route, Routes, useNavigate } from 'react-router-dom'
 import './App.css'
 import Button from './components/Button'
 import Sidebar from './components/Sidebar'
 import Home from './pages/Home'
+import SearchResults from './pages/SearchResults'
 import CityDetail from './pages/CityDetail'
 import ComingSoon from './pages/ComingSoon'
 import NotFound from './pages/NotFound'
 
 function App() {
+  // navigate serve a cambiare pagina dal codice (non solo cliccando un Link)
+  const navigate = useNavigate()
   const [search, setSearch] = useState('')
   const [message, setMessage] = useState('')
 
@@ -17,7 +20,8 @@ function App() {
     event.preventDefault()
     const text = search.trim()
     if (!text) return
-    setMessage(`Hai cercato: ${text}`)
+    navigate(`/cerca/${text}`)
+    setMessage('')
     setSearch('')
   }
 
@@ -49,6 +53,7 @@ function App() {
         {/* Routes guarda l'indirizzo e mostra solo la Route che corrisponde */}
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/cerca/:query" element={<SearchResults />} />
           <Route path="/meteo/:city" element={<CityDetail />} />
           <Route path="/previsioni" element={<ComingSoon title="Previsioni" />} />
           <Route path="/preferiti" element={<ComingSoon title="Preferiti" />} />

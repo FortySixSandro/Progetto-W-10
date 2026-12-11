@@ -109,3 +109,28 @@
   width: 160px;
   height: 160px;
 }
+
+/* ===== Risultati di ricerca ===== */
+.result-list {
+  max-width: 640px;
+}
+
+.result-list .list-group-item {
+  border-color: #e3ecee;
+}
+
+.result-pin {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background-color: #dff1f1;
+  color: #2fa4a9;
+  font-size: 20px;
+}
+
+.result-arrow {
+  color: #2fa4a9;
+  font-size: 20px;
+}
