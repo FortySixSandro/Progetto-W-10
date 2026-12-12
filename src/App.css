@@ -289,3 +289,76 @@
   font-weight: 700;
   box-shadow: 0 1px 4px rgba(29, 58, 74, 0.08);
 }
+
+.forecast-link {
+  color: #2fa4a9;
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.forecast-link:hover {
+  text-decoration: underline;
+}
+
+/* ===== Pagina Previsioni ===== */
+.forecast-list .accordion-item {
+  border-color: #e3ecee;
+}
+
+/* quando un giorno è aperto, Bootstrap colora la riga di blu: usiamo il nostro verde chiaro */
+.forecast-list .accordion-button:not(.collapsed) {
+  background-color: #f1f7f7;
+  color: #1d3a4a;
+  box-shadow: none;
+}
+
+.forecast-list .accordion-button:focus {
+  box-shadow: none;
+}
+
+/* riga del giorno: 5 colonne (giorno, icona, descrizione, pioggia, temperature) */
+.day-summary {
+  display: grid;
+  grid-template-columns: 130px 56px 1fr 70px 80px;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-right: 12px;
+}
+
+.day-summary .weather-image-small {
+  margin: 0;
+}
+
+.day-pop {
+  color: #5b84d6;
+  font-size: 14px;
+}
+
+/* le ore una accanto all'altra, scorrevoli se non ci stanno */
+.hours {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+}
+
+.hour {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 90px;
+  padding: 12px 8px;
+  border-radius: 14px;
+  background-color: #f1f7f7;
+}
+
+.hour .weather-image-small {
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .day-summary {
+    grid-template-columns: 1fr 56px 60px 70px;
+  }
+}

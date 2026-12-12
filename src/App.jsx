@@ -7,6 +7,7 @@ import Sidebar from './components/Sidebar'
 import Home from './pages/Home'
 import SearchResults from './pages/SearchResults'
 import CityDetail from './pages/CityDetail'
+import Forecast from './pages/Forecast'
 import ComingSoon from './pages/ComingSoon'
 import NotFound from './pages/NotFound'
 
@@ -55,7 +56,8 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/cerca/:query" element={<SearchResults />} />
           <Route path="/meteo/:city" element={<CityDetail />} />
-          <Route path="/previsioni" element={<ComingSoon title="Previsioni" />} />
+          <Route path="/previsioni" element={<Forecast />} />
+          <Route path="/previsioni/:city" element={<Forecast />} />
           <Route path="/preferiti" element={<ComingSoon title="Preferiti" />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

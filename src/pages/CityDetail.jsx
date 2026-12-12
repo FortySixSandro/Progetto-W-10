@@ -201,6 +201,11 @@ function CityDetail() {
       <div className="mt-3">
         <TempChart hourly={hourlyPoints} daily={dailyPoints} />
       </div>
+
+      {/* Link alla pagina con le previsioni giorno per giorno */}
+      <Link to={`/previsioni/${city}`} className="forecast-link d-inline-block mt-3">
+        Vedi le previsioni dettagliate dei prossimi giorni →
+      </Link>
     </>
   )
 }
