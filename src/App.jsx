@@ -95,13 +95,14 @@ function App() {
     )
   }
 
+  // Layout: sul telefono (flex-column) la sidebar sta sopra, da tablet in su (flex-md-row) sta a sinistra
   return (
-    <div className="app d-flex mx-auto my-4 overflow-hidden">
+    <div className="app d-flex flex-column flex-md-row mx-auto my-md-4 overflow-hidden">
       <Sidebar favorites={favorites} lastCity={lastCity} />
 
-      <main className="flex-grow-1 p-4 px-lg-5">
-        <Form className="search-form d-flex gap-2 mb-4" onSubmit={handleSearch}>
-          <InputGroup>
+      <main className="flex-grow-1 p-3 p-md-4 px-lg-5">
+        <Form className="search-form d-flex flex-wrap gap-2 mb-4" onSubmit={handleSearch}>
+          <InputGroup className="search-input">
             <InputGroup.Text>⌕</InputGroup.Text>
             <Form.Control
               type="text"

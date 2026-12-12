@@ -63,6 +63,13 @@
   max-width: 560px;
 }
 
+/* la casella prende lo spazio che resta accanto ai bottoni
+   (Bootstrap le darebbe width: 100% e manderebbe i bottoni a capo) */
+.search-form .search-input {
+  flex: 1;
+  width: auto;
+}
+
 .search-form .input-group-text,
 .search-form .form-control {
   background-color: #fff;
@@ -485,4 +492,48 @@
 
 .postcard-night {
   background: linear-gradient(135deg, #3a4a7a, #1d2340);
+}
+
+/* ===== Telefono (schermi più stretti di 768px) ===== */
+@media (max-width: 767.98px) {
+  /* niente margini né angoli arrotondati esterni: l'app occupa tutto lo schermo */
+  .app {
+    border-radius: 0;
+    min-height: 100vh;
+  }
+
+  /* la sidebar diventa una barra in alto, larga quanto lo schermo */
+  .sidebar {
+    width: 100%;
+    border-right: none !important;
+    border-bottom: 1px solid #e3ecee;
+  }
+
+  /* voci del menu più compatte, così stanno tutte su una riga */
+  .menu-link {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+
+  /* casella di ricerca su una riga intera, i due bottoni sotto metà e metà */
+  .search-form .search-input {
+    flex-basis: 100%;
+  }
+
+  .search-form .button {
+    flex: 1;
+  }
+
+  .hero-temp {
+    font-size: 56px;
+  }
+
+  .city-postcard-banner {
+    font-size: 32px;
+  }
+
+  .weather-image-photo-banner,
+  .city-postcard-banner {
+    height: 180px;
+  }
 }

@@ -10,17 +10,18 @@ function Sidebar({ favorites, lastCity }) {
   // "Previsioni" porta alle previsioni dell'ultima città aperta (se c'è)
   const forecastLink = lastCity ? `/previsioni/${lastCity}` : '/previsioni'
 
+  // Sul telefono: barra in alto (logo e menu in fila). Da tablet in su: colonna a sinistra.
   return (
-    <aside className="sidebar d-flex flex-column bg-white border-end p-4">
-      <Link to="/" className="d-flex align-items-center gap-2 fs-5 fw-bold text-decoration-none mb-5">
+    <aside className="sidebar d-flex flex-column bg-white border-end p-3 p-md-4">
+      <Link to="/" className="d-flex align-items-center gap-2 fs-5 fw-bold text-decoration-none mb-3 mb-md-5">
         <span className="logo-icon">☼</span>
         <span>
           nuvola<span className="logo-dot">.</span>
         </span>
       </Link>
 
-      <p className="sidebar-title text-uppercase fw-bold small px-2 mb-2">Menu</p>
-      <Nav className="flex-column gap-1">
+      <p className="sidebar-title text-uppercase fw-bold small px-2 mb-2 d-none d-md-block">Menu</p>
+      <Nav className="flex-row flex-md-column gap-1">
         <Nav.Link as={NavLink} to="/" end className="menu-link">
           <span className="menu-icon">⌂</span> Panoramica
         </Nav.Link>
@@ -33,7 +34,7 @@ function Sidebar({ favorites, lastCity }) {
       </Nav>
 
       {/* In fondo: le città salvate (al massimo 4) */}
-      <div className="mt-auto pt-4">
+      <div className="mt-auto pt-4 d-none d-md-block">
         <p className="sidebar-title text-uppercase fw-bold small px-2 mb-2">Città salvate</p>
         {favorites.length === 0 ? (
           <p className="sidebar-empty px-2">Nessuna città salvata. Premi ♡ nella pagina di una città.</p>
