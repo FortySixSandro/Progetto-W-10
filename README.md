@@ -3,7 +3,7 @@
 App React per controllare il meteo nelle città di tutto il mondo, con i dati delle
 [OpenWeatherMap API](https://openweathermap.org/api).
 
-Progetto settimanale: creata con **Vite**, stile con **Bootstrap / React-Bootstrap** e CSS,
+App creata con **Vite**, stile con **Bootstrap / React-Bootstrap** e CSS,
 navigazione con **React Router**, grafico con **Chart.js**.
 
 ## Funzionalità
