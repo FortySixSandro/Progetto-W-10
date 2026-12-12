@@ -16,6 +16,7 @@ import {
 } from '../utils/format'
 import Image from '../components/Image'
 import StatCard from '../components/StatCard'
+import CityPhoto from '../components/CityPhoto'
 import TempChart from '../components/TempChart'
 
 // Pagina di una città (indirizzo: /meteo/Roma,IT)
@@ -111,6 +112,11 @@ function CityDetail({ favorites, onToggleFavorite, onVisit }) {
           <p className="text-muted mb-0">Ecco il meteo di oggi a {weather.name}</p>
         </div>
         <p className="small text-muted mb-0">Aggiornato alle {formatTime(weather.dt, tz)} (ora locale)</p>
+      </div>
+
+      {/* Foto grande della città (o del suo monumento più famoso) */}
+      <div className="mb-3">
+        <CityPhoto name={weather.name} country={weather.sys.country} icon={current.icon} size="banner" />
       </div>
 
       <Row className="g-3 mb-3">

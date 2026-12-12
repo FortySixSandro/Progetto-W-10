@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import { getCurrentWeather, iconUrl } from '../api/weather'
 import { capitalize, countryName } from '../utils/format'
 import Image from './Image'
+import CityPhoto from './CityPhoto'
 
 // Card di una città con il meteo attuale.
 // Props:
@@ -44,6 +45,8 @@ function CityCard({ city, favorites, onToggleFavorite }) {
   return (
     // Link rende tutta la card cliccabile: porta a /meteo/Roma,IT
     <Card as={Link} to={`/meteo/${city.name},${city.country}`} className="city-card h-100 text-decoration-none">
+      {/* Foto della città in alto */}
+      <CityPhoto name={city.name} country={city.country} icon={weather?.weather[0].icon} />
       <Card.Body className="d-flex flex-column justify-content-between gap-3">
         <div className="d-flex justify-content-between align-items-start">
           <div>

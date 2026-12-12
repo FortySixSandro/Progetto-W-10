@@ -82,6 +82,7 @@
 
 /* ===== Card delle città ===== */
 .city-card {
+  overflow: hidden; /* la foto in alto segue gli angoli arrotondati */
   min-height: 160px;
   border-color: #e3ecee;
   border-radius: 20px;
@@ -422,4 +423,66 @@
   font-size: 12px;
   color: #8aa0ab;
   line-height: 1.5;
+}
+
+/* ===== Foto delle città ===== */
+/* foto in alto nelle card (size="card") */
+.weather-image-photo-card,
+.city-postcard-card {
+  width: 100%;
+  height: 130px;
+}
+
+/* foto grande nella pagina della città (size="banner") */
+.weather-image-photo-banner,
+.city-postcard-banner {
+  width: 100%;
+  height: 260px;
+  border-radius: 20px;
+}
+
+/* la foto riempie lo spazio tagliando i bordi, senza deformarsi */
+.weather-image-photo-card,
+.weather-image-photo-banner {
+  object-fit: cover;
+  object-position: center 30%; /* inquadra un po' più in alto: i monumenti di solito sono lì */
+}
+
+/* "cartolina" di riserva quando non c'è una foto */
+.city-postcard {
+  display: flex;
+  align-items: flex-end;
+  padding: 16px 20px;
+  color: #fff;
+  font-weight: 800;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.city-postcard-card {
+  font-size: 22px;
+}
+
+.city-postcard-banner {
+  font-size: 48px;
+}
+
+/* un colore per ogni tipo di meteo */
+.postcard-sun {
+  background: linear-gradient(135deg, #f7b267, #f4845f);
+}
+
+.postcard-clouds {
+  background: linear-gradient(135deg, #a9bcc6, #6f8b99);
+}
+
+.postcard-rain {
+  background: linear-gradient(135deg, #6c8fb8, #3d5a80);
+}
+
+.postcard-snow {
+  background: linear-gradient(135deg, #e0f0ff, #9cc3e6);
+}
+
+.postcard-night {
+  background: linear-gradient(135deg, #3a4a7a, #1d2340);
 }
