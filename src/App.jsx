@@ -4,6 +4,7 @@ import { Route, Routes, useNavigate } from 'react-router-dom'
 import './App.css'
 import Button from './components/Button'
 import Sidebar from './components/Sidebar'
+import { cityFromCoordinates } from './api/weather'
 import Home from './pages/Home'
 import SearchResults from './pages/SearchResults'
 import CityDetail from './pages/CityDetail'
@@ -28,7 +29,8 @@ function App() {
   // navigate serve a cambiare pagina dal codice (non solo cliccando un Link)
   const navigate = useNavigate()
   const [search, setSearch] = useState('')
-  const [message, setMessage] = useState('')
+  const [locating, setLocating] = useState(false) // stiamo cercando la posizione?
+  const [locationError, setLocationError] = useState('')
 
   // Città preferite: lista di { name, country }. Partiamo da quelle salvate nel browser.
   const [favorites, setFavorites] = useState(() => loadFromStorage('favorites', []))
@@ -58,12 +60,39 @@ function App() {
     const text = search.trim()
     if (!text) return
     navigate(`/cerca/${text}`)
-    setMessage('')
+    setLocationError('')
     setSearch('')
   }
 
+  // "La mia posizione": 1) il browser ci dà le coordinate, 2) cerchiamo la città, 3) apriamo la sua pagina
   function handleMyPosition() {
-    setMessage('Hai premuto "La mia posizione"')
+    if (!navigator.geolocation) {
+      setLocationError('Il tuo browser non supporta la geolocalizzazione.')
+      return
+    }
+    setLocating(true)
+    setLocationError('')
+
+    navigator.geolocation.getCurrentPosition(
+      // se l'utente dà il permesso e la posizione viene trovata:
+      (position) => {
+        const { latitude, longitude } = position.coords
+        cityFromCoordinates(latitude, longitude)
+          .then((places) => {
+            const place = places[0]
+            // se c'è, usiamo il nome in italiano ("Milano" invece di "Milan")
+            const name = place.local_names?.it || place.name
+            navigate(`/meteo/${name},${place.country}`)
+          })
+          .catch(() => setLocationError('Non riesco a capire in che città ti trovi.'))
+          .finally(() => setLocating(false))
+      },
+      // se l'utente nega il permesso o la posizione non si trova:
+      () => {
+        setLocating(false)
+        setLocationError('Non riesco a trovare la tua posizione: controlla di aver dato il permesso.')
+      },
+    )
   }
 
   return (
@@ -82,10 +111,15 @@ function App() {
             />
           </InputGroup>
           <Button text="Cerca" type="submit" />
-          <Button text="⌖ La mia posizione" variant="secondary" onClick={handleMyPosition} />
+          <Button
+            text={locating ? 'Cerco…' : '⌖ La mia posizione'}
+            variant="secondary"
+            onClick={handleMyPosition}
+            disabled={locating}
+          />
         </Form>
 
-        {message && <p>{message}</p>}
+        {locationError && <p className="text-danger small">{locationError}</p>}
 
         {/* Routes guarda l'indirizzo e mostra solo la Route che corrisponde */}
         <Routes>

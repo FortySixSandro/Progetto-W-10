@@ -42,6 +42,12 @@ export function searchCities(query) {
   return getJson(`${BASE_URL}/geo/1.0/direct?q=${encodeURIComponent(query)}&limit=5`)
 }
 
+// Geocoding "al contrario": dalle coordinate (latitudine e longitudine) alla città.
+// Serve per il bottone "La mia posizione": il browser ci dà le coordinate, noi cerchiamo la città.
+export function cityFromCoordinates(lat, lon) {
+  return getJson(`${BASE_URL}/geo/1.0/reverse?lat=${lat}&lon=${lon}&limit=1`)
+}
+
 // Meteo attuale.
 // city è il nome della città seguito dal codice del paese, per es. "Roma,IT":
 // il paese serve a distinguere le città con lo stesso nome (Napoli,IT e Naples,US).
