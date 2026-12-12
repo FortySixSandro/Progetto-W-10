@@ -19,7 +19,11 @@ import StatCard from '../components/StatCard'
 import TempChart from '../components/TempChart'
 
 // Pagina di una città (indirizzo: /meteo/Roma,IT)
-function CityDetail() {
+// Props ricevute da App:
+// - favorites: lista delle città preferite
+// - onToggleFavorite: funzione per aggiungere/togliere la città dai preferiti
+// - onVisit: funzione per dire ad App "questa è l'ultima città aperta"
+function CityDetail({ favorites, onToggleFavorite, onVisit }) {
   // useParams legge la parte variabile dell'indirizzo: in /meteo/Roma,IT → city = "Roma,IT"
   const { city } = useParams()
   const [weather, setWeather] = useState(null)
@@ -32,12 +36,17 @@ function CityDetail() {
       .then(([weatherData, forecastData]) => {
         setWeather(weatherData)
         setForecast(forecastData)
+        onVisit(city) // es. "Palermo,IT"
       })
       .catch((err) => setError(err.message))
-  }, [city])
+  }, [city, onVisit])
 
   if (error) return <p className="text-danger">{error}</p>
   if (!weather || !forecast) return <p className="text-muted">Caricamento…</p>
+
+  // La città di questa pagina, nello stesso formato dei preferiti: { name, country }
+  const thisCity = { name: weather.name, country: weather.sys.country }
+  const isFavorite = favorites.some((f) => f.name === thisCity.name && f.country === thisCity.country)
 
   // Dati già pronti da mostrare
   const tz = weather.timezone // scarto del fuso orario della città, in secondi
@@ -88,8 +97,16 @@ function CityDetail() {
       <div className="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
         <div>
           <p className="eyebrow mb-2">{formatLongDate(weather.dt, tz)}</p>
-          <h1 className="fw-bold mb-1">
+          <h1 className="fw-bold mb-1 d-flex align-items-center gap-2">
             {greeting(localHour)}, {weather.name}
+            {/* Cuore: pieno se la città è tra i preferiti, vuoto se no */}
+            <button
+              className={`fav-button ${isFavorite ? 'active' : ''}`}
+              onClick={() => onToggleFavorite(thisCity)}
+              title={isFavorite ? 'Rimuovi dai preferiti' : 'Aggiungi ai preferiti'}
+            >
+              {isFavorite ? '♥' : '♡'}
+            </button>
           </h1>
           <p className="text-muted mb-0">Ecco il meteo di oggi a {weather.name}</p>
         </div>

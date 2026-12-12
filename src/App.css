@@ -362,3 +362,64 @@
     grid-template-columns: 1fr 56px 60px 70px;
   }
 }
+
+/* ===== Preferiti ===== */
+/* cuore accanto al nome della città */
+.fav-button {
+  border: none;
+  background: none;
+  font-size: 28px;
+  line-height: 1;
+  color: #b9c9cf;
+  transition: color 0.2s, transform 0.2s;
+}
+
+.fav-button:hover {
+  transform: scale(1.15);
+  color: #e8738a;
+}
+
+.fav-button.active {
+  color: #e8738a;
+}
+
+/* cuore più piccolo, sulle card delle città */
+.fav-button-small {
+  font-size: 20px;
+  padding: 0 4px;
+}
+
+/* "Riprova" quando una card non riesce a caricare i dati */
+.retry-button {
+  border: none;
+  background: none;
+  padding: 0;
+  color: #2fa4a9;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* città salvate in fondo alla sidebar */
+.saved-city {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background-color: #f1f7f7;
+  color: #1d3a4a;
+  transition: background-color 0.2s;
+}
+
+.saved-city:hover {
+  background-color: #dff1f1;
+  color: #1d3a4a;
+}
+
+.saved-city-desc {
+  font-size: 12px;
+  color: #6b8290;
+}
+
+.sidebar-empty {
+  font-size: 12px;
+  color: #8aa0ab;
+  line-height: 1.5;
+}

@@ -3,7 +3,7 @@
 const API_KEY = import.meta.env.VITE_OWM_API_KEY
 const BASE_URL = 'https://api.openweathermap.org'
 
-async function getJson(url) {
+async function fetchJson(url) {
   if (!API_KEY) {
     throw new Error('Manca la API key: aggiungila nel file .env (VITE_OWM_API_KEY).')
   }
@@ -11,9 +11,29 @@ async function getJson(url) {
   if (!response.ok) {
     if (response.status === 401) throw new Error('API key non valida (o non ancora attiva).')
     if (response.status === 404) throw new Error('Città non trovata.')
+    if (response.status === 429) throw new Error('Troppe richieste in poco tempo: riprova tra un minuto.')
     throw new Error('Errore nel caricamento dei dati meteo.')
   }
   return response.json()
+}
+
+// Memoria delle risposte già ricevute, per non chiedere la stessa cosa più volte.
+// Il piano gratuito di OpenWeatherMap permette 60 richieste al minuto:
+// senza questa memoria la home ne farebbe 16 a ogni apertura.
+const cache = {} // { url: { time, promise } }
+const TEN_MINUTES = 10 * 60 * 1000 // in millisecondi
+
+function getJson(url) {
+  const saved = cache[url]
+  // Se l'abbiamo già chiesto da meno di 10 minuti, riusiamo la stessa risposta
+  if (saved && Date.now() - saved.time < TEN_MINUTES) {
+    return saved.promise
+  }
+  const promise = fetchJson(url)
+  cache[url] = { time: Date.now(), promise }
+  // Gli errori non li ricordiamo: la prossima volta riproviamo davvero
+  promise.catch(() => delete cache[url])
+  return promise
 }
 
 // Geocoding: dal nome della città alla lista di città possibili con quel nome
