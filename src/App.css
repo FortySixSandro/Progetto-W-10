@@ -111,6 +111,9 @@
   width: 56px;
   height: 56px;
   margin: -10px -10px 0 0;
+  /* contorno sottile + ombra leggera intorno al disegno dell'icona:
+     così anche le nuvole bianche si vedono bene sulle card bianche */
+  filter: drop-shadow(0 0 1px rgba(29, 58, 74, 0.5)) drop-shadow(0 2px 3px rgba(29, 58, 74, 0.2));
 }
 
 
@@ -169,7 +172,8 @@
 .weather-image-large {
   width: 180px;
   height: 180px;
-  filter: drop-shadow(0 8px 16px rgba(29, 58, 74, 0.15));
+  /* stesso contorno sottile delle icone piccole, più un'ombra morbida sotto */
+  filter: drop-shadow(0 0 1px rgba(29, 58, 74, 0.45)) drop-shadow(0 8px 16px rgba(29, 58, 74, 0.15));
 }
 
 /* Alba e tramonto */
