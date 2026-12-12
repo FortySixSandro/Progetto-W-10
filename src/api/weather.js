@@ -37,7 +37,7 @@ function getJson(url) {
 }
 
 // Geocoding: dal nome della città alla lista di città possibili con quel nome
-// (ci servirà per far scegliere all'utente quella giusta)
+// (la usa la pagina di ricerca per far scegliere all'utente quella giusta)
 export function searchCities(query) {
   return getJson(`${BASE_URL}/geo/1.0/direct?q=${encodeURIComponent(query)}&limit=5`)
 }

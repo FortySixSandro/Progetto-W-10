@@ -517,6 +517,19 @@
   background: linear-gradient(135deg, #3a4a7a, #1d2340);
 }
 
+/* ===== Footer ===== */
+.app-footer {
+  color: var(--text-faint);
+  border-color: var(--border) !important;
+}
+
+/* logo nel footer (componente Image con size="logo") */
+.weather-image-logo {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+}
+
 /* ===== Telefono (schermi più stretti di 768px) ===== */
 @media (max-width: 767.98px) {
   /* niente margini né angoli arrotondati esterni: l'app occupa tutto lo schermo */

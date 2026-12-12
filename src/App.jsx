@@ -3,6 +3,7 @@ import { Form, InputGroup } from 'react-bootstrap'
 import { Route, Routes, useNavigate } from 'react-router-dom'
 import './App.css'
 import Button from './components/Button'
+import Image from './components/Image'
 import Sidebar from './components/Sidebar'
 import { cityFromCoordinates } from './api/weather'
 import Home from './pages/Home'
@@ -155,6 +156,12 @@ function App() {
           />
           <Route path="*" element={<NotFound />} />
         </Routes>
+
+        {/* Footer: App passa al class component Image l'immagine (il logo) e la sua descrizione */}
+        <footer className="app-footer d-flex align-items-center gap-2 mt-5 pt-3 border-top small">
+          <Image src="/favicon.svg" description="Logo di nuvola." size="logo" />
+          <span>nuvola. · Dati meteo: OpenWeatherMap · Foto: Wikipedia</span>
+        </footer>
       </main>
     </div>
   )
