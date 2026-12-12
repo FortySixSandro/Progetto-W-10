@@ -42,6 +42,51 @@ export function formatLongDate(seconds, timezone) {
   })
 }
 
+// → "sab 13 dic"
+export function formatDay(seconds, timezone) {
+  return cityDate(seconds, timezone).toLocaleDateString('it-IT', {
+    weekday: 'short',
+    day: 'numeric',
+    month: 'short',
+    timeZone: 'UTC',
+  })
+}
+
+// Le previsioni arrivano come una lista di 40 voci, una ogni 3 ore.
+// Questa funzione le raggruppa per giorno e calcola, per ogni giorno,
+// temperatura minima, massima e media, e l'icona più rappresentativa.
+export function groupByDay(list, timezone) {
+  const days = []
+  list.forEach((item) => {
+    // "2026-12-12": la data (ora locale della città) diventa il nome del gruppo
+    const key = cityDate(item.dt, timezone).toISOString().slice(0, 10)
+    let day = days.find((d) => d.key === key)
+    if (!day) {
+      day = { key, dt: item.dt, items: [] }
+      days.push(day)
+    }
+    day.items.push(item)
+  })
+
+  return days.map((day) => {
+    const temps = day.items.map((i) => i.main.temp)
+    // come icona del giorno usiamo quella più vicina a mezzogiorno
+    const midday = day.items.reduce((best, item) => {
+      const hour = cityDate(item.dt, timezone).getUTCHours()
+      const bestHour = cityDate(best.dt, timezone).getUTCHours()
+      return Math.abs(hour - 12) < Math.abs(bestHour - 12) ? item : best
+    })
+    return {
+      ...day,
+      min: Math.min(...day.items.map((i) => i.main.temp_min)),
+      max: Math.max(...day.items.map((i) => i.main.temp_max)),
+      avg: temps.reduce((a, b) => a + b, 0) / temps.length,
+      pop: Math.max(...day.items.map((i) => i.pop)),
+      weather: midday.weather[0],
+    }
+  })
+}
+
 // Saluto in base all'ora
 export function greeting(hour) {
   if (hour >= 5 && hour < 13) return 'Buongiorno'

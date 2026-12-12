@@ -259,3 +259,33 @@
   color: #2fa4a9;
   font-size: 20px;
 }
+
+/* ===== Grafico della temperatura ===== */
+.chart-card {
+  border-color: #e3ecee;
+  border-radius: 20px;
+}
+
+/* i due bottoni "24 ore" / "5 giorni" */
+.chart-toggle {
+  display: flex;
+  padding: 4px;
+  border-radius: 10px;
+  background-color: #f1f7f7;
+}
+
+.chart-toggle button {
+  border: none;
+  background: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  color: #6b8290;
+}
+
+.chart-toggle button.active {
+  background-color: #fff;
+  color: #1a6f73;
+  font-weight: 700;
+  box-shadow: 0 1px 4px rgba(29, 58, 74, 0.08);
+}

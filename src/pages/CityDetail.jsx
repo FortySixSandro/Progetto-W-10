@@ -6,14 +6,17 @@ import {
   capitalize,
   cityDate,
   countryName,
+  formatDay,
   formatLongDate,
   formatTime,
   greeting,
+  groupByDay,
   windDirection,
   windLabel,
 } from '../utils/format'
 import Image from '../components/Image'
 import StatCard from '../components/StatCard'
+import TempChart from '../components/TempChart'
 
 // Pagina di una città (indirizzo: /meteo/Roma,IT)
 function CityDetail() {
@@ -42,6 +45,22 @@ function CityDetail() {
   const current = weather.weather[0]
   const windKmh = weather.wind.speed * 3.6 // l'API dà m/s: × 3,6 = km/h
   const rainChance = Math.round(forecast.list[0].pop * 100) // pop va da 0 a 1
+
+  // Previsioni raggruppate per giorno (prendiamo i primi 5)
+  const days = groupByDay(forecast.list, tz).slice(0, 5)
+  // Max e min di oggi: confrontiamo il meteo attuale con le previsioni delle prossime ore di oggi
+  const todayMax = Math.max(weather.main.temp_max, days[0].max)
+  const todayMin = Math.min(weather.main.temp_min, days[0].min)
+
+  // Punti del grafico: prossime 24 ore (8 previsioni × 3 ore) e prossimi 5 giorni
+  const hourlyPoints = forecast.list.slice(0, 8).map((item) => ({
+    label: formatTime(item.dt, tz),
+    value: item.main.temp,
+  }))
+  const dailyPoints = days.map((day, i) => ({
+    label: i === 0 ? 'Oggi' : capitalize(formatDay(day.dt, tz)),
+    value: day.avg,
+  }))
 
   // Quanto manca al tramonto?
   const hoursToSunset = Math.round((weather.sys.sunset - weather.dt) / 3600)
@@ -95,8 +114,8 @@ function CityDetail() {
                   </div>
                 </div>
                 <p className="small d-flex flex-wrap gap-4 mb-0">
-                  <span>↑ Max <strong>{Math.round(weather.main.temp_max)}°</strong></span>
-                  <span>↓ Min <strong>{Math.round(weather.main.temp_min)}°</strong></span>
+                  <span>↑ Max <strong>{Math.round(todayMax)}°</strong></span>
+                  <span>↓ Min <strong>{Math.round(todayMin)}°</strong></span>
                   <span>{weather.name}, {countryName(weather.sys.country)}</span>
                 </p>
               </div>
@@ -177,6 +196,11 @@ function CityDetail() {
           />
         </Col>
       </Row>
+
+      {/* Grafico della temperatura */}
+      <div className="mt-3">
+        <TempChart hourly={hourlyPoints} daily={dailyPoints} />
+      </div>
     </>
   )
 }
