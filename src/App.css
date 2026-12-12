@@ -105,9 +105,134 @@
   margin: -10px -10px 0 0;
 }
 
+
+/* ===== Pagina della città ===== */
+/* Bottone tondo con la freccia per tornare indietro */
+.back-button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #fff;
+  border: 1px solid #e3ecee;
+  color: #2fa4a9;
+  text-decoration: none;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.back-button:hover {
+  background-color: #dff1f1;
+  color: #2fa4a9;
+  transform: translateX(-2px);
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #5b8b93;
+}
+
+/* Card grande con il gradiente */
+.hero-card {
+  border: none;
+  border-radius: 20px;
+  overflow: hidden;
+  background: linear-gradient(120deg, #d6efed 0%, #e9f3ef 55%, #fbe7d6 100%);
+}
+
+.hero-temp {
+  font-size: 80px;
+  line-height: 1;
+  letter-spacing: -3px;
+}
+
+.hero-image {
+  flex-shrink: 0;
+  place-items: center;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.45);
+}
+
 .weather-image-large {
-  width: 160px;
-  height: 160px;
+  width: 180px;
+  height: 180px;
+  filter: drop-shadow(0 8px 16px rgba(29, 58, 74, 0.15));
+}
+
+/* Alba e tramonto */
+.sun-card,
+.stat-card {
+  border-color: #e3ecee;
+  border-radius: 20px;
+}
+
+.sun-row {
+  border-color: #e3ecee !important;
+}
+
+.sun-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background-color: #fdf0e3;
+  color: #f2a65a;
+  font-size: 18px;
+}
+
+.sun-time {
+  font-size: 20px;
+}
+
+/* Card con i dati */
+.stat-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  font-size: 18px;
+}
+
+.stat-icon-teal {
+  background-color: #dff1f1;
+  color: #2fa4a9;
+}
+
+.stat-icon-blue {
+  background-color: #e6efff;
+  color: #5b84d6;
+}
+
+.stat-icon-purple {
+  background-color: #efe9fb;
+  color: #8a6cd1;
+}
+
+.stat-icon-orange {
+  background-color: #fdf0e3;
+  color: #e48b3c;
+}
+
+.stat-label,
+.stat-note {
+  font-size: 12px;
+  color: #6b8290;
+}
+
+.stat-value {
+  font-size: 22px;
+}
+
+.stat-unit {
+  font-size: 13px;
 }
 
 /* ===== Risultati di ricerca ===== */
