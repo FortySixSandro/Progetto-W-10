@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
 import { Form, InputGroup } from 'react-bootstrap'
 import { Route, Routes, useNavigate } from 'react-router-dom'
 import './App.css'
@@ -36,6 +36,10 @@ function App() {
   const [favorites, setFavorites] = useState(() => loadFromStorage('favorites', []))
   // Ultima città aperta (es. "Palermo,IT"): serve al link "Previsioni" del menu
   const [lastCity, setLastCity] = useState(() => loadFromStorage('lastCity', null))
+  // Tema: 'light' (chiaro) o 'dark' (scuro). Se non è salvato, usiamo quello del sistema operativo.
+  const [theme, setTheme] = useState(() =>
+    loadFromStorage('theme', window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'),
+  )
 
   // Ogni volta che cambiano, li salviamo nel browser (così restano anche se ricarichi la pagina)
   useEffect(() => {
@@ -45,6 +49,19 @@ function App() {
   useEffect(() => {
     localStorage.setItem('lastCity', JSON.stringify(lastCity))
   }, [lastCity])
+
+  // Quando il tema cambia: lo scriviamo sul tag <html> (data-bs-theme) e lo salviamo nel browser.
+  // data-bs-theme="dark" attiva sia i colori scuri di Bootstrap sia le nostre variabili in index.css.
+  // useLayoutEffect (invece di useEffect) viene eseguito PRIMA che la pagina compaia a schermo:
+  // così all'apertura non si vede per un attimo il tema chiaro che poi diventa scuro.
+  useLayoutEffect(() => {
+    document.documentElement.setAttribute('data-bs-theme', theme)
+    localStorage.setItem('theme', JSON.stringify(theme))
+  }, [theme])
+
+  function toggleTheme() {
+    setTheme(theme === 'dark' ? 'light' : 'dark')
+  }
 
   // Aggiunge la città ai preferiti, o la toglie se c'è già
   function toggleFavorite(city) {
@@ -98,7 +115,7 @@ function App() {
   // Layout: sul telefono (flex-column) la sidebar sta sopra, da tablet in su (flex-md-row) sta a sinistra
   return (
     <div className="app d-flex flex-column flex-md-row mx-auto my-md-4 overflow-hidden">
-      <Sidebar favorites={favorites} lastCity={lastCity} />
+      <Sidebar favorites={favorites} lastCity={lastCity} theme={theme} onToggleTheme={toggleTheme} />
 
       <main className="flex-grow-1 p-3 p-md-4 px-lg-5">
         <Form className="search-form d-flex flex-wrap gap-2 mb-4" onSubmit={handleSearch}>

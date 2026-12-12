@@ -2,7 +2,7 @@
 .app {
   max-width: 1400px;
   min-height: calc(100vh - 48px);
-  background-color: #f3f7f7;
+  background-color: var(--app-bg);
   border-radius: 28px;
   box-shadow: 0 20px 60px rgba(29, 58, 74, 0.08);
 }
@@ -11,6 +11,25 @@
 .sidebar {
   width: 240px;
   flex-shrink: 0;
+  background-color: var(--surface);
+}
+
+/* bottone per cambiare tema (chiaro / scuro) accanto al logo */
+.theme-button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background-color: var(--soft);
+  color: var(--text-soft);
+  font-size: 16px;
+  transition: background-color 0.2s;
+}
+
+.theme-button:hover {
+  background-color: var(--accent-soft);
 }
 
 .logo-icon {
@@ -19,7 +38,7 @@
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  background-color: #dff1f1;
+  background-color: var(--accent-soft);
   color: #2fa4a9;
 }
 
@@ -30,7 +49,7 @@
 .sidebar-title {
   font-size: 11px;
   letter-spacing: 2px;
-  color: #8aa0ab;
+  color: var(--text-faint);
 }
 
 .menu-link {
@@ -39,17 +58,17 @@
   gap: 12px;
   border-radius: 12px;
   font-size: 14px;
-  color: #4d6573;
+  color: var(--text-soft);
 }
 
 .menu-link:hover {
-  background-color: #f1f7f7;
-  color: #4d6573;
+  background-color: var(--soft);
+  color: var(--text-soft);
 }
 
 .menu-link.active {
-  background-color: #dff1f1;
-  color: #1a6f73;
+  background-color: var(--accent-soft);
+  color: var(--accent-strong);
   font-weight: 700;
 }
 
@@ -72,14 +91,14 @@
 
 .search-form .input-group-text,
 .search-form .form-control {
-  background-color: #fff;
-  border-color: #e3ecee;
-  color: #8aa0ab;
+  background-color: var(--surface);
+  border-color: var(--border);
+  color: var(--text-faint);
   font-size: 14px;
 }
 
 .search-form .form-control {
-  color: #1d3a4a;
+  color: var(--text);
 }
 
 .search-form .form-control:focus {
@@ -91,7 +110,7 @@
 .city-card {
   overflow: hidden; /* la foto in alto segue gli angoli arrotondati */
   min-height: 160px;
-  border-color: #e3ecee;
+  border-color: var(--border);
   border-radius: 20px;
   transition: transform 0.2s, box-shadow 0.2s;
 }
@@ -125,15 +144,15 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background-color: #fff;
-  border: 1px solid #e3ecee;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
   color: #2fa4a9;
   text-decoration: none;
   transition: background-color 0.2s, transform 0.2s;
 }
 
 .back-button:hover {
-  background-color: #dff1f1;
+  background-color: var(--accent-soft);
   color: #2fa4a9;
   transform: translateX(-2px);
 }
@@ -143,7 +162,7 @@
   font-weight: 700;
   letter-spacing: 2px;
   text-transform: uppercase;
-  color: #5b8b93;
+  color: var(--eyebrow);
 }
 
 /* Card grande con il gradiente */
@@ -151,7 +170,7 @@
   border: none;
   border-radius: 20px;
   overflow: hidden;
-  background: linear-gradient(120deg, #d6efed 0%, #e9f3ef 55%, #fbe7d6 100%);
+  background: var(--hero-gradient);
 }
 
 .hero-temp {
@@ -166,7 +185,7 @@
   width: 220px;
   height: 220px;
   border-radius: 50%;
-  background-color: rgba(255, 255, 255, 0.45);
+  background-color: var(--hero-circle);
 }
 
 .weather-image-large {
@@ -179,12 +198,12 @@
 /* Alba e tramonto */
 .sun-card,
 .stat-card {
-  border-color: #e3ecee;
+  border-color: var(--border);
   border-radius: 20px;
 }
 
 .sun-row {
-  border-color: #e3ecee !important;
+  border-color: var(--border) !important;
 }
 
 .sun-icon {
@@ -193,7 +212,7 @@
   width: 40px;
   height: 40px;
   border-radius: 12px;
-  background-color: #fdf0e3;
+  background-color: var(--orange-soft);
   color: #f2a65a;
   font-size: 18px;
 }
@@ -214,29 +233,29 @@
 }
 
 .stat-icon-teal {
-  background-color: #dff1f1;
+  background-color: var(--accent-soft);
   color: #2fa4a9;
 }
 
 .stat-icon-blue {
-  background-color: #e6efff;
+  background-color: var(--blue-soft);
   color: #5b84d6;
 }
 
 .stat-icon-purple {
-  background-color: #efe9fb;
+  background-color: var(--purple-soft);
   color: #8a6cd1;
 }
 
 .stat-icon-orange {
-  background-color: #fdf0e3;
+  background-color: var(--orange-soft);
   color: #e48b3c;
 }
 
 .stat-label,
 .stat-note {
   font-size: 12px;
-  color: #6b8290;
+  color: var(--text-muted);
 }
 
 .stat-value {
@@ -253,7 +272,7 @@
 }
 
 .result-list .list-group-item {
-  border-color: #e3ecee;
+  border-color: var(--border);
 }
 
 .result-pin {
@@ -262,7 +281,7 @@
   width: 40px;
   height: 40px;
   border-radius: 12px;
-  background-color: #dff1f1;
+  background-color: var(--accent-soft);
   color: #2fa4a9;
   font-size: 20px;
 }
@@ -274,7 +293,7 @@
 
 /* ===== Grafico della temperatura ===== */
 .chart-card {
-  border-color: #e3ecee;
+  border-color: var(--border);
   border-radius: 20px;
 }
 
@@ -283,7 +302,7 @@
   display: flex;
   padding: 4px;
   border-radius: 10px;
-  background-color: #f1f7f7;
+  background-color: var(--soft);
 }
 
 .chart-toggle button {
@@ -292,12 +311,12 @@
   padding: 6px 12px;
   border-radius: 8px;
   font-size: 12px;
-  color: #6b8290;
+  color: var(--text-muted);
 }
 
 .chart-toggle button.active {
-  background-color: #fff;
-  color: #1a6f73;
+  background-color: var(--surface);
+  color: var(--accent-strong);
   font-weight: 700;
   box-shadow: 0 1px 4px rgba(29, 58, 74, 0.08);
 }
@@ -315,13 +334,13 @@
 
 /* ===== Pagina Previsioni ===== */
 .forecast-list .accordion-item {
-  border-color: #e3ecee;
+  border-color: var(--border);
 }
 
 /* quando un giorno è aperto, Bootstrap colora la riga di blu: usiamo il nostro verde chiaro */
 .forecast-list .accordion-button:not(.collapsed) {
-  background-color: #f1f7f7;
-  color: #1d3a4a;
+  background-color: var(--soft);
+  color: var(--text);
   box-shadow: none;
 }
 
@@ -362,7 +381,7 @@
   min-width: 90px;
   padding: 12px 8px;
   border-radius: 14px;
-  background-color: #f1f7f7;
+  background-color: var(--soft);
 }
 
 .hour .weather-image-small {
@@ -415,24 +434,24 @@
 .saved-city {
   padding: 12px 14px;
   border-radius: 14px;
-  background-color: #f1f7f7;
-  color: #1d3a4a;
+  background-color: var(--soft);
+  color: var(--text);
   transition: background-color 0.2s;
 }
 
 .saved-city:hover {
-  background-color: #dff1f1;
-  color: #1d3a4a;
+  background-color: var(--accent-soft);
+  color: var(--text);
 }
 
 .saved-city-desc {
   font-size: 12px;
-  color: #6b8290;
+  color: var(--text-muted);
 }
 
 .sidebar-empty {
   font-size: 12px;
-  color: #8aa0ab;
+  color: var(--text-faint);
   line-height: 1.5;
 }
 
@@ -510,7 +529,7 @@
   .sidebar {
     width: 100%;
     border-right: none !important;
-    border-bottom: 1px solid #e3ecee;
+    border-bottom: 1px solid var(--border);
   }
 
   /* voci del menu più compatte, così stanno tutte su una riga */

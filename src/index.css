@@ -1,11 +1,69 @@
 /* Stili di base comuni a tutta la pagina.
    Il "reset" dei margini lo fa già Bootstrap (si chiama Reboot). */
+
+/* ===== Colori del tema chiaro =====
+   Le variabili CSS (--nome) sono come delle costanti: le definiamo una volta qui
+   e nel resto del CSS le usiamo con var(--nome). */
+:root {
+  --page-bg: #e4edee; /* sfondo dietro l'app */
+  --app-bg: #f3f7f7; /* sfondo dell'app */
+  --surface: #fff; /* card, sidebar, caselle */
+  --soft: #f1f7f7; /* sfondi leggeri (hover, caselle delle ore...) */
+  --accent-soft: #dff1f1; /* verde acqua chiaro (voce attiva del menu, logo) */
+  --border: #e3ecee;
+  --text: #1d3a4a;
+  --text-soft: #4d6573;
+  --text-muted: #6b8290;
+  --text-faint: #8aa0ab;
+  --accent: #2fa4a9; /* verde acqua */
+  --accent-strong: #1a6f73;
+  --eyebrow: #5b8b93;
+  --orange-soft: #fdf0e3;
+  --blue-soft: #e6efff;
+  --purple-soft: #efe9fb;
+  --hero-gradient: linear-gradient(120deg, #d6efed 0%, #e9f3ef 55%, #fbe7d6 100%);
+  --hero-circle: rgba(255, 255, 255, 0.45);
+}
+
+/* ===== Colori del tema scuro =====
+   Valgono quando sul tag <html> c'è data-bs-theme="dark" (lo mette App).
+   Lo stesso attributo attiva anche il tema scuro di Bootstrap. */
+[data-bs-theme='dark'] {
+  --page-bg: #0d161b;
+  --app-bg: #121e25;
+  --surface: #1a2a33;
+  --soft: #22353f;
+  --accent-soft: #1d4447;
+  --border: #2a3e49;
+  --text: #e3ecef;
+  --text-soft: #b4c5cd;
+  --text-muted: #8fa5b0;
+  --text-faint: #6f8792;
+  --accent-strong: #7fd3d6;
+  --eyebrow: #7fb3ba;
+  --orange-soft: #3a2e24;
+  --blue-soft: #233148;
+  --purple-soft: #2e2843;
+  --hero-gradient: linear-gradient(120deg, #1b3a3e 0%, #1a2f34 55%, #3a2d27 100%);
+  --hero-circle: rgba(255, 255, 255, 0.06);
+}
+
 body {
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  color: #1d3a4a;
-  background-color: #e4edee;
+  color: var(--text);
+  background-color: var(--page-bg);
 }
 
 a {
   color: inherit;
+}
+
+/* I componenti di Bootstrap (card, accordion, liste) usano il nostro colore delle card */
+.card,
+.accordion,
+.list-group {
+  --bs-card-bg: var(--surface);
+  --bs-accordion-bg: var(--surface);
+  --bs-list-group-bg: var(--surface);
+  --bs-body-color: var(--text);
 }
